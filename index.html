@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naya Saal Mahotsav 2027 | The Grand New Year Celebration</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#07050d',
+            partyDark: '#0e0b17',
+            gold: '#facc15',
+            goldGlow: '#ffd700',
+            neonPink: '#ff1493',
+            electricViolet: '#8a2be2',
+            celebration: '#fef3c7'
+          },
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Luxury Styling & 3D Utility */
+    body {
+      background-color: #07050d;
+      color: #fef3c7;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* 3D Perspective Wrappers */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Rotating Text Stamp */
+    @keyframes spinText {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .rotate-stamp {
+      animation: spinText 20s linear infinite;
+    }
+
+    /* Subtle Glassmorphism */
+    .glass-card {
+      background: rgba(22, 16, 38, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(250, 204, 21, 0.2);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(255, 20, 147, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(255, 20, 147, 0.3);
+    }
+
+    /* Flip Card Styles */
+    .flip-card-inner {
+      transition: transform 0.8s cubic-bezier(0.2, 0.85, 0.4, 1.2);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card.active .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Focus styling */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #ffd700;
+      outline-offset: 4px;
+    }
+
+    /* Fluid typography helper */
+    .fluid-hero {
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      line-height: 1.05;
+    }
+
+    /* Hide scrollbar for clean aesthetic */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07050d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #31214a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #facc15;
+    }
+
+    /* Added responsive polish and gentle reveal effects */
+    img { max-width: 100%; }
+    section { scroll-margin-top: 5.5rem; }
+    .reveal-on-scroll { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    .gallery-grid img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .55s ease; }
+    .gallery-grid a:hover img { transform: scale(1.06); }
+    .music-control { position: fixed; right: 16px; bottom: 18px; z-index: 60; }
+    .music-control button { min-height: 46px; border: 1px solid rgba(250,204,21,.55); background: rgba(14,11,23,.92); color: #fef3c7; border-radius: 999px; padding: 11px 16px; box-shadow: 0 8px 28px rgba(0,0,0,.35); backdrop-filter: blur(12px); }
+    .music-control button:focus-visible { outline: 2px solid #ffd700; outline-offset: 3px; }
+    @media (max-width: 640px) {
+      header .max-w-7xl { height: 68px; }
+      #hero { min-height: 88svh; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid a:last-child { grid-column: 1 / -1; }
+      .music-control { right: 10px; bottom: 10px; }
+      .music-control button { font-size: 13px; padding: 10px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal-on-scroll { opacity: 1; transform: none; }
+    }
+
+  </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5022243161564834"
+     crossorigin="anonymous"></script>
+</head>
+<body class="selection:bg-neonPink selection:text-white">
+
+  <!-- ================= HEADER & MOBILE NAV ================= -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-card bg-opacity-80 border-b border-gold/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gold to-neonPink p-0.5 flex items-center justify-center">
+          <div class="w-full h-full bg-midnight rounded-full flex items-center justify-center text-gold font-black text-xl group-hover:rotate-12 transition-transform">
+            ✨
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gold via-celebration to-neonPink">
+            NAYA SAAL 2027
+          </span>
+          <span class="text-[10px] text-yellow-200/70 tracking-widest uppercase -mt-1 font-semibold">The Grand Celebration</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" class="text-celebration/80 hover:text-gold transition-colors">Khaas Kya Hai</a>
+        <a href="#bento" class="text-celebration/80 hover:text-gold transition-colors">Party Vibes</a>
+        <a href="#gallery" class="text-celebration/80 hover:text-gold transition-colors">Jhalak</a>
+        <a href="#sankalp" class="text-celebration/80 hover:text-gold transition-colors">2027 Ke Sankalp</a>
+        <a href="#passes" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold to-amber-500 text-midnight font-bold shadow-lg shadow-gold/20 hover:scale-105 transition-transform magnetic-btn">
+          VIP Pass Book Karo
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-controls="mobileMenu" aria-expanded="false" class="md:hidden p-2 text-celebration hover:text-gold focus:outline-none">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden glass-card border-t border-gold/20 px-6 py-6 transition-all duration-300">
+      <div class="flex flex-col gap-4 text-center">
+        <a href="#about" class="mobile-nav-link text-celebration hover:text-gold py-2 text-base font-semibold border-b border-gold/10">Khaas Kya Hai</a>
+        <a href="#bento" class="mobile-nav-link text-celebration hover:text-gold py-2 text-base font-semibold border-b border-gold/10">Party Vibes</a>
+        <a href="#gallery" class="mobile-nav-link text-celebration hover:text-gold py-2 text-base font-semibold border-b border-gold/10">Jhalak (Moments)</a>
+        <a href="#sankalp" class="mobile-nav-link text-celebration hover:text-gold py-2 text-base font-semibold border-b border-gold/10">2027 Ke Sankalp</a>
+        <a href="#passes" class="mobile-nav-link mt-2 w-full py-3 rounded-xl bg-gradient-to-r from-gold to-neonPink text-midnight font-bold tracking-wide shadow-md">
+          VIP Pass Book Karo 🎉
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. HERO SECTION (PHOTO #1 + THREE.JS #1) ================= -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+      <!-- Photo #1: Hero Background with High Contrast Dark Gradient Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="https://picsum.photos/1920/1080?random=1" 
+          alt="New Year 2027 Grand Fireworks and Celebration Backdrop" 
+          class="w-full h-full object-cover object-center scale-105"
+        />
+        <!-- Strict Dark Overlay so text always has extreme readability -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#07050d]/90 via-[#07050d]/80 to-[#07050d]"></div>
+      </div>
+
+      <!-- Glowing Decorative Orbs -->
+      <div class="absolute top-1/4 left-10 w-72 h-72 bg-neonPink/25 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-gold/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <!-- Three.js 3D Canvas #1 (Toroidal Golden Firework Rings) -->
+      <canvas id="hero-three-canvas" class="absolute inset-0 z-10 w-full h-full pointer-events-none"></canvas>
+
+      <!-- Rotating Text Stamp Element -->
+      <div class="absolute right-6 md:right-16 top-28 md:top-36 z-20 pointer-events-none hidden sm:block">
+        <div class="relative w-28 h-28 md:w-36 md:h-36 flex items-center justify-center">
+          <svg class="w-full h-full rotate-stamp" viewBox="0 0 100 100">
+            <defs>
+              <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+            </defs>
+            <text class="text-[9.5px] uppercase font-bold tracking-[2px] fill-gold">
+              <textPath href="#circlePath">
+                • NAYA SAAL 2027 • WELCOME CELEBRATION • DHAMAKA •
+              </textPath>
+            </text>
+          </svg>
+          <div class="absolute inset-0 m-auto w-10 h-10 rounded-full bg-gold/20 backdrop-blur-sm border border-gold/40 flex items-center justify-center text-gold text-lg">
+            🎆
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Glassmorphic Mini Badges -->
+      <div class="absolute left-4 md:left-12 bottom-12 z-20 hidden lg:flex items-center gap-3 glass-card px-4 py-3 rounded-2xl border-gold/30">
+        <div class="w-10 h-10 rounded-xl bg-neonPink/20 flex items-center justify-center text-neonPink text-xl">🔥</div>
+        <div>
+          <p class="text-xs text-yellow-200/80 uppercase tracking-widest font-semibold">Live Countdown</p>
+          <p class="text-sm font-bold text-white">Midnight Blast at 00:00</p>
+        </div>
+      </div>
+
+      <!-- Hero Main Content -->
+      <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
+        <!-- Pill Tag -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-gold/40 text-gold text-xs sm:text-sm font-semibold mb-6 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-neonPink animate-ping"></span>
+          <span>Naye Saal Ka Sabse Bada Jashn • Swagat 2027</span>
+        </div>
+
+        <!-- Grand Hindi & Hinglish Headline -->
+        <h1 class="fluid-hero font-extrabold tracking-tight mb-6">
+          <span class="block text-white">Naya Saal,</span>
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-gold via-celebration to-neonPink">
+            Nayi Shuruwat & Grand Dhamaka!
+          </span>
+        </h1>
+
+        <p class="max-w-2xl text-base sm:text-xl text-yellow-100/80 mb-8 font-normal leading-relaxed">
+          Purane saal ko bolo alvida aur 2027 ka swagat karo shandar music, unlimited masti, aur naye sapno ke saath. Yeh raat hai yaadon ko amar banane ki!
+        </p>
+
+        <!-- Live Countdown Timer Component -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md w-full mb-10">
+          <div class="glass-card rounded-xl p-2 sm:p-3 text-center border-gold/20">
+            <span id="cd-days" class="text-xl sm:text-3xl font-black text-gold block">00</span>
+            <span class="text-[10px] sm:text-xs text-celebration/70 uppercase tracking-wider">Dino</span>
+          </div>
+          <div class="glass-card rounded-xl p-2 sm:p-3 text-center border-gold/20">
+            <span id="cd-hours" class="text-xl sm:text-3xl font-black text-gold block">00</span>
+            <span class="text-[10px] sm:text-xs text-celebration/70 uppercase tracking-wider">Ghante</span>
+          </div>
+          <div class="glass-card rounded-xl p-2 sm:p-3 text-center border-gold/20">
+            <span id="cd-minutes" class="text-xl sm:text-3xl font-black text-gold block">00</span>
+            <span class="text-[10px] sm:text-xs text-celebration/70 uppercase tracking-wider">Minat</span>
+          </div>
+          <div class="glass-card rounded-xl p-2 sm:p-3 text-center border-gold/20">
+            <span id="cd-seconds" class="text-xl sm:text-3xl font-black text-neonPink block">00</span>
+            <span class="text-[10px] sm:text-xs text-celebration/70 uppercase tracking-wider">Second</span>
+          </div>
+        </div>
+
+        <!-- Magnetic CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <a href="#passes" class="magnetic-btn w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-gold via-yellow-400 to-amber-500 text-midnight font-extrabold text-base tracking-wide shadow-xl shadow-gold/30 hover:scale-105 transition-all text-center flex items-center justify-center gap-3">
+            <span>Passes Book Karein (Limited)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-full glass-card hover:bg-gold/10 text-celebration font-bold text-base border-gold/30 hover:border-gold transition-all text-center">
+            Schedule & Details Dekho
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. ABOUT & MISSION (CSS 3D DEPTH PLANES - NO PHOTO) ================= -->
+    <section id="about" class="relative py-24 px-4 sm:px-6 lg:px-8 bg-[#090614] overflow-hidden">
+      <!-- Decorative Gradient Lighting -->
+      <div class="absolute -top-40 right-1/4 w-96 h-96 bg-electricViolet/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-gold font-bold tracking-widest uppercase text-xs sm:text-sm">Nayi Umang • Naya Josh</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">
+            2027 Ko Banayein Apni Zindagi Ka <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-neonPink">Sabse Shaandar Saal</span>
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-celebration/70 leading-relaxed">
+            Har naya saal ek nayi kitaab jaisa hota hai, aur pehla din uski shuruwat! Hum laaye hain ek aisa mahotsav jahan music, light show aur family-friends ka pyaar milkar banayenge ek jaadui raat.
+          </p>
+        </div>
+
+        <!-- 3D Parallax Perspective Layers (No Image - Pure CSS 3D Depth) -->
+        <div class="perspective-1000 max-w-5xl mx-auto">
+          <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6 preserve-3d">
+            <!-- 3D Card 1 -->
+            <div class="tilt-box glass-card p-8 rounded-3xl border-gold/20 flex flex-col justify-between hover:border-gold/60 transition-transform duration-300">
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-3xl mb-6">
+                  🥂
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Midnight Celebration Toast</h3>
+                <p class="text-celebration/70 text-sm leading-relaxed">
+                  Jaise hi ghadi me barah bajenge, aasmaan jagmagayega aur sabhi mehmaan ek saath cheer karenge naye aagaz ke liye.
+                </p>
+              </div>
+              <div class="mt-8 pt-4 border-t border-gold/10 flex items-center justify-between text-xs text-gold font-semibold">
+                <span>00:00 AM BLAST</span>
+                <span>EXCLUSIVE</span>
+              </div>
+            </div>
+
+            <!-- 3D Card 2 (Elevated Center) -->
+            <div class="tilt-box glass-card p-8 rounded-3xl border-neonPink/40 bg-gradient-to-b from-partyDark/80 to-[#180d28]/90 shadow-2xl shadow-neonPink/10 md:-translate-y-4 transition-transform duration-300">
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-neonPink/20 border border-neonPink/40 flex items-center justify-center text-3xl mb-6">
+                  🎧
+                </div>
+                <span class="px-3 py-1 rounded-full bg-neonPink/20 text-neonPink text-[10px] font-black uppercase tracking-wider">Non-Stop Energy</span>
+                <h3 class="text-2xl font-bold text-white mt-3 mb-3">Celebrity DJ & Dhol Symphony</h3>
+                <p class="text-celebration/80 text-sm leading-relaxed">
+                  Bollywood, EDM aur traditional Punjabi beats ka zabardast fusion jo subah 4 baje tak aapke paon rukne nahi dega!
+                </p>
+              </div>
+              <div class="mt-8 pt-4 border-t border-neonPink/20 flex items-center justify-between text-xs text-neonPink font-semibold">
+                <span>STAGE 1 • 8 PM ONWARDS</span>
+                <span>🔥 HOUSEFULL</span>
+              </div>
+            </div>
+
+            <!-- 3D Card 3 -->
+            <div class="tilt-box glass-card p-8 rounded-3xl border-gold/20 flex flex-col justify-between hover:border-gold/60 transition-transform duration-300">
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl mb-6">
+                  🍲
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">50+ Gourmet Food Counters</h3>
+                <p class="text-celebration/70 text-sm leading-relaxed">
+                  Desi Chaat Bazaar se lekar Global Cuisines, live barbecue aur hot desserts tak—aapke swad ka pura khayal.
+                </p>
+              </div>
+              <div class="mt-8 pt-4 border-t border-gold/10 flex items-center justify-between text-xs text-gold font-semibold">
+                <span>ALL INCLUSIVE</span>
+                <span>CHEF'S SPECIAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. FEATURES BENTO GRID (3D TILT CARDS - NO PHOTO) ================= -->
+    <section id="bento" class="py-24 px-4 sm:px-6 lg:px-8 bg-midnight relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div>
+            <span class="text-neonPink font-bold tracking-wider uppercase text-xs sm:text-sm">Party Experience</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white mt-1">
+              Kyun Yeh Party Hai <span class="text-gold">Sabse Hatke?</span>
+            </h2>
+          </div>
+          <p class="mt-4 md:mt-0 text-celebration/70 max-w-md text-sm sm:text-base">
+            Har corner me ek nayi vibe. Har lamha ek naya celebration. Dekhiye kya arrangements kiye hain humne aapke liye.
+          </p>
+        </div>
+
+        <!-- Bento Layout with CSS 3D Tilt micro-interactions -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 perspective-1000">
+          
+          <!-- Bento Item 1: Large Box -->
+          <div class="tilt-box md:col-span-2 glass-card p-8 rounded-3xl border-gold/30 relative overflow-hidden group hover:border-gold transition-all duration-300">
+            <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-gold/10 rounded-full blur-3xl group-hover:scale-150 transition-transform"></div>
+            <div class="text-4xl mb-4">🎆</div>
+            <h3 class="text-2xl font-bold text-white mb-2">360° Sky Laser & Fireworks Spectacle</h3>
+            <p class="text-celebration/70 text-sm leading-relaxed mb-6">
+              Aakash me roshni ka bemisaal sailab! Green eco-friendly fireworks aur high-tech synchronized laser show jo aadhi raat ko ek jaadui tasveer bana dega.
+            </p>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold">Eco-Safe Pyros</span>
+              <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold">15 Min Finale</span>
+            </div>
+          </div>
+
+          <!-- Bento Item 2: Vertical Box -->
+          <div class="tilt-box md:col-span-1 lg:col-span-1 glass-card p-8 rounded-3xl border-electricViolet/30 relative overflow-hidden group hover:border-electricViolet transition-all duration-300">
+            <div class="text-4xl mb-4">📸</div>
+            <h3 class="text-xl font-bold text-white mb-2">3D Neon Photo Pods</h3>
+            <p class="text-celebration/70 text-sm leading-relaxed mb-6">
+              Instagram reels aur stories ke liye cinematic neon backdrops aur 360-degree rotating camera booths.
+            </p>
+            <div class="text-xs text-electricViolet font-bold tracking-widest uppercase">Unlimited Prints</div>
+          </div>
+
+          <!-- Bento Item 3: Square Box -->
+          <div class="tilt-box md:col-span-1 lg:col-span-1 glass-card p-8 rounded-3xl border-neonPink/30 relative overflow-hidden group hover:border-neonPink transition-all duration-300">
+            <div class="text-4xl mb-4">👑</div>
+            <h3 class="text-xl font-bold text-white mb-2">Ultra VIP Cabanas</h3>
+            <p class="text-celebration/70 text-sm leading-relaxed mb-6">
+              Personal butler service, dedicated lounge, aur stage ka unhindered front-row view.
+            </p>
+            <div class="text-xs text-neonPink font-bold tracking-widest uppercase">Sirf 12 Cabanas Available</div>
+          </div>
+
+          <!-- Bento Item 4: Wide Card -->
+          <div class="tilt-box md:col-span-2 lg:col-span-2 glass-card p-8 rounded-3xl border-gold/30 relative overflow-hidden group hover:border-gold transition-all duration-300">
+            <div class="text-4xl mb-4">🛡️</div>
+            <h3 class="text-2xl font-bold text-white mb-2">100% Family & Stags Safe Environment</h3>
+            <p class="text-celebration/70 text-sm leading-relaxed mb-4">
+              Z-plus security protocols, dedicated parking with valet, zero-tolerance policy, aur ladies special safety desk taaki aap bindass celebrate karein.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-yellow-200">Bouncer Escorts</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-yellow-200">First-Aid Doctors</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-yellow-200">CCTV Coverage</span>
+            </div>
+          </div>
+
+          <!-- Bento Item 5: Accent Card -->
+          <div class="tilt-box md:col-span-1 lg:col-span-2 glass-card p-8 rounded-3xl border-neonPink/30 bg-gradient-to-r from-partyDark to-[#200e2b] relative overflow-hidden group hover:border-neonPink transition-all duration-300">
+            <div class="text-4xl mb-4">🎁</div>
+            <h3 class="text-2xl font-bold text-white mb-2">Lucky Draw: 2027 Surprise Hampers</h3>
+            <p class="text-celebration/80 text-sm leading-relaxed mb-4">
+              Har pass ke saath automatic entry! Jeetiye International Holiday Vouchers, Surprise Gifts, aur Gold Coins raat ke 1:00 baje.
+            </p>
+            <span class="text-xs font-bold text-gold underline">Terms & Conditions Apply • Har ticket pe gift pakka!</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SHOWCASE / GALLERY (PHOTO #2 ONLY) ================= -->
+    <section id="gallery" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0a0715] relative overflow-hidden">
+      <!-- Glow effect -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[160px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-gold font-bold tracking-widest uppercase text-xs sm:text-sm">Jhalak Pichle Saal Ki</span>
+          <h2 class="text-3xl sm:text-5xl font-black text-white mt-2">
+            The Magic of <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPink to-gold">New Year's Eve</span>
+          </h2>
+          <p class="mt-4 text-celebration/70 text-base">
+            Jab hazaaron log ek saath haste hain aur 3.. 2.. 1.. chilate hain, woh pal hamesha ke liye dil me bas jata hai.
+          </p>
+        </div>
+
+        <!-- 3D Layered Showcase Card with Photo #2 -->
+        <div class="perspective-1000 max-w-5xl mx-auto">
+          <div class="tilt-box glass-card p-4 sm:p-6 rounded-3xl border-2 border-gold/40 shadow-2xl shadow-gold/10 group transition-transform duration-500">
+            <div class="relative w-full h-[350px] sm:h-[500px] rounded-2xl overflow-hidden">
+              <!-- Exactly Photo #2 from Picsum -->
+              <img 
+                src="https://picsum.photos/1920/1080?random=2" 
+                alt="Previous Grand New Year Concert Crowd with Lights and Confetti" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <!-- Contrast protection overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/40 to-transparent"></div>
+
+              <!-- Overlaid 3D Glass Badges on Top of Photo -->
+              <div class="absolute top-4 left-4 glass-card px-4 py-2 rounded-full border-gold/30 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-bold text-white tracking-wide">Celebration Memories</span>
+              </div>
+
+              <div class="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+                <div>
+                  <span class="text-gold text-xs font-bold uppercase tracking-widest">Main Arena Glimpse</span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Unforgettable Energy & Pure Euphoria</h3>
+                  <p class="text-sm text-celebration/80 max-w-lg mt-1">
+                    Light, sound aur music ka aisa sangam jo har kisi ko jhoomne par majboor kar de.
+                  </p>
+                </div>
+                <div class="flex items-center -space-x-3">
+                  <!-- Pravatar Avatars -->
+                  <img class="w-10 h-10 rounded-full border-2 border-midnight" src="https://i.pravatar.cc/150?img=11" alt="Guest 1">
+                  <img class="w-10 h-10 rounded-full border-2 border-midnight" src="https://i.pravatar.cc/150?img=12" alt="Guest 2">
+                  <img class="w-10 h-10 rounded-full border-2 border-midnight" src="https://i.pravatar.cc/150?img=13" alt="Guest 3">
+                  <div class="w-10 h-10 rounded-full bg-gold text-midnight font-black text-xs flex items-center justify-center border-2 border-midnight">
+                    +5k
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+          <a class="glass-card rounded-2xl overflow-hidden block" href="https://picsum.photos/1200/900?random=3" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/800/600?random=3" alt="Colorful celebration lights" loading="lazy" class="w-full">
+            <p class="p-3 text-sm font-semibold text-celebration">Roshni aur rang</p>
+          </a>
+          <a class="glass-card rounded-2xl overflow-hidden block" href="https://picsum.photos/1200/900?random=4" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/800/600?random=4" alt="Festive party decorations" loading="lazy" class="w-full">
+            <p class="p-3 text-sm font-semibold text-celebration">Festive decorations</p>
+          </a>
+          <a class="glass-card rounded-2xl overflow-hidden block" href="https://picsum.photos/1200/900?random=5" target="_blank" rel="noopener">
+            <img src="https://picsum.photos/800/600?random=5" alt="Night sky and celebration" loading="lazy" class="w-full">
+            <p class="p-3 text-sm font-semibold text-celebration">New year moments</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. RESOLUTIONS / SANKALP (CSS 3D FLIP CARDS - NO PHOTO) ================= -->
+    <section id="sankalp" class="py-24 px-4 sm:px-6 lg:px-8 bg-midnight relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-neonPink font-bold tracking-widest uppercase text-xs sm:text-sm">2027 Ke Sankalp (Resolutions)</span>
+          <h2 class="text-3xl sm:text-5xl font-black text-white mt-2">
+            Naye Saal Mein <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-neonPink">Naya Version Aapka!</span>
+          </h2>
+          <p class="mt-4 text-celebration/70 text-base">
+            Party toh ek raat ki hai, par sankalp poore saal ka! Card pe click ya hover karke dekhiye 2027 ke 4 golden rules.
+          </p>
+        </div>
+
+        <!-- 3D Interactive Flip Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 perspective-1000">
+          
+          <!-- Flip Card 1: Fitness -->
+          <div class="flip-card h-80 cursor-pointer" onclick="this.classList.toggle('active')">
+            <div class="flip-card-inner relative w-full h-full preserve-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 w-full h-full glass-card rounded-3xl p-6 flex flex-col justify-between items-center text-center border-gold/30 backface-hidden">
+                <div class="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center text-3xl mt-4">
+                  💪
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Sehat Aur Fitness</h3>
+                  <p class="text-xs text-gold mt-2 font-medium">Click / Tap to Reveal Pledge ↺</p>
+                </div>
+                <span class="text-[11px] text-celebration/50 uppercase tracking-widest">Sankalp #01</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back absolute inset-0 w-full h-full bg-gradient-to-br from-[#1c122e] to-[#2d113f] rounded-3xl p-6 flex flex-col justify-center items-center text-center border border-neonPink/50 backface-hidden">
+                <h4 class="text-lg font-bold text-gold mb-3">Daily 45 Min Workout</h4>
+                <p class="text-xs sm:text-sm text-celebration/90 leading-relaxed">
+                  "Iss saal gym sirf shuru nahi karna, balki consistent rehna hai. No excuses, only health & happiness!"
+                </p>
+                <span class="mt-4 text-xs font-bold text-neonPink">#Fit2027</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 2: Career -->
+          <div class="flip-card h-80 cursor-pointer" onclick="this.classList.toggle('active')">
+            <div class="flip-card-inner relative w-full h-full preserve-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 w-full h-full glass-card rounded-3xl p-6 flex flex-col justify-between items-center text-center border-gold/30 backface-hidden">
+                <div class="w-16 h-16 rounded-full bg-neonPink/10 flex items-center justify-center text-3xl mt-4">
+                  🚀
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Career & Skills Growth</h3>
+                  <p class="text-xs text-neonPink mt-2 font-medium">Click / Tap to Reveal Pledge ↺</p>
+                </div>
+                <span class="text-[11px] text-celebration/50 uppercase tracking-widest">Sankalp #02</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back absolute inset-0 w-full h-full bg-gradient-to-br from-[#1c122e] to-[#2d113f] rounded-3xl p-6 flex flex-col justify-center items-center text-center border border-gold/50 backface-hidden">
+                <h4 class="text-lg font-bold text-neonPink mb-3">Learn 1 High-Income Skill</h4>
+                <p class="text-xs sm:text-sm text-celebration/90 leading-relaxed">
+                  "Coding, AI tools ya Public Speaking—2027 me ek nayi skill master karenge aur financial freedom ki ore badhenge."
+                </p>
+                <span class="mt-4 text-xs font-bold text-gold">#LevelUp2027</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 3: Mental Peace -->
+          <div class="flip-card h-80 cursor-pointer" onclick="this.classList.toggle('active')">
+            <div class="flip-card-inner relative w-full h-full preserve-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 w-full h-full glass-card rounded-3xl p-6 flex flex-col justify-between items-center text-center border-gold/30 backface-hidden">
+                <div class="w-16 h-16 rounded-full bg-electricViolet/10 flex items-center justify-center text-3xl mt-4">
+                  🧘‍♂️
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Sukoon & Mindfulness</h3>
+                  <p class="text-xs text-yellow-300 mt-2 font-medium">Click / Tap to Reveal Pledge ↺</p>
+                </div>
+                <span class="text-[11px] text-celebration/50 uppercase tracking-widest">Sankalp #03</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back absolute inset-0 w-full h-full bg-gradient-to-br from-[#1c122e] to-[#2d113f] rounded-3xl p-6 flex flex-col justify-center items-center text-center border border-electricViolet/50 backface-hidden">
+                <h4 class="text-lg font-bold text-yellow-200 mb-3">Digital Detox & Peace</h4>
+                <p class="text-xs sm:text-sm text-celebration/90 leading-relaxed">
+                  "Roz sone se 1 ghanta pehle mobile band. Kitabein padhenge aur parivaar ke saath dil se waqt bitayenge."
+                </p>
+                <span class="mt-4 text-xs font-bold text-yellow-300">#PeacefulLife</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 4: Travel -->
+          <div class="flip-card h-80 cursor-pointer" onclick="this.classList.toggle('active')">
+            <div class="flip-card-inner relative w-full h-full preserve-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 w-full h-full glass-card rounded-3xl p-6 flex flex-col justify-between items-center text-center border-gold/30 backface-hidden">
+                <div class="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center text-3xl mt-4">
+                  ✈️
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Yatra & Exploration</h3>
+                  <p class="text-xs text-gold mt-2 font-medium">Click / Tap to Reveal Pledge ↺</p>
+                </div>
+                <span class="text-[11px] text-celebration/50 uppercase tracking-widest">Sankalp #04</span>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back absolute inset-0 w-full h-full bg-gradient-to-br from-[#1c122e] to-[#2d113f] rounded-3xl p-6 flex flex-col justify-center items-center text-center border border-gold/50 backface-hidden">
+                <h4 class="text-lg font-bold text-gold mb-3">Explore 2 New Destinations</h4>
+                <p class="text-xs sm:text-sm text-celebration/90 leading-relaxed">
+                  "Pahadon ki thand ya samundar ki lehrein—2027 me nayi jagah explore karna aur yaadein capture karna priority hai."
+                </p>
+                <span class="mt-4 text-xs font-bold text-neonPink">#Wanderlust2027</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. TICKETS / PASSES & FINAL CTA (THREE.JS SCENE #2 - NO PHOTO) ================= -->
+    <section id="passes" class="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#06040b] overflow-hidden">
+      <!-- Three.js 3D Canvas #2 (Interactive Twinkling Confetti Galaxy) -->
+      <canvas id="cta-three-canvas" class="absolute inset-0 z-0 w-full h-full pointer-events-none"></canvas>
+
+      <div class="relative z-10 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-gold font-bold tracking-widest uppercase text-xs sm:text-sm">Entry Passes Available Now</span>
+          <h2 class="text-3xl sm:text-5xl font-black text-white mt-2">
+            Apna Pass Book Karein & <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-celebration to-neonPink">Celebrate Karein!</span>
+          </h2>
+          <p class="mt-4 text-celebration/70 text-base">
+            Early bird discounts active hain. Passes tezi se bik rahe hain, aakhiri waqt ka intezaar mat kijiye!
+          </p>
+        </div>
+
+        <!-- 3 Tier Pricing Cards with CSS 3D Depth Layers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto perspective-1000 items-stretch">
+          
+          <!-- Tier 1: Silver -->
+          <div class="tilt-box glass-card rounded-3xl p-8 flex flex-col justify-between border-gold/20 hover:border-gold/50 transition-all duration-300">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-celebration/60">Stag / Solo Pass</span>
+              <h3 class="text-2xl font-bold text-white mt-1">Silver Blast</h3>
+              <div class="my-6">
+                <span class="text-4xl font-black text-gold">₹1,999</span>
+                <span class="text-xs text-celebration/60"> / person</span>
+              </div>
+              <ul class="space-y-3 text-sm text-celebration/80">
+                <li class="flex items-center gap-2">✓ Concert Arena Access</li>
+                <li class="flex items-center gap-2">✓ Welcome Refreshments</li>
+                <li class="flex items-center gap-2">✓ Midnight Confetti Celebration</li>
+                <li class="flex items-center gap-2 text-celebration/40">✗ VIP Lounge Access</li>
+              </ul>
+            </div>
+            <a href="#booking" class="magnetic-btn mt-8 w-full py-3.5 rounded-full border border-gold/40 text-gold font-bold hover:bg-gold hover:text-midnight transition-colors text-center block">Pass Details / Enquiry</a>
+          </div>
+
+          <!-- Tier 2: Gold VIP (Featured) -->
+          <div class="tilt-box glass-card rounded-3xl p-8 flex flex-col justify-between border-2 border-gold bg-gradient-to-b from-[#1c122e]/90 to-[#0e071a]/95 shadow-2xl shadow-gold/20 md:-translate-y-4 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-neonPink">Most Popular • Couple Pass</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold text-midnight text-[10px] font-black uppercase">Best Value</span>
+              </div>
+              <h3 class="text-3xl font-black text-white mt-1">Gold Couple VIP</h3>
+              <div class="my-6">
+                <span class="text-4xl font-black text-gold">₹3,999</span>
+                <span class="text-xs text-celebration/60"> / couple</span>
+              </div>
+              <ul class="space-y-3 text-sm text-celebration/90">
+                <li class="flex items-center gap-2">✓ Access For 2 (Couples Only)</li>
+                <li class="flex items-center gap-2">✓ Unlimited Gourmet Buffet Dinner</li>
+                <li class="flex items-center gap-2">✓ Premium Refreshments Included</li>
+                <li class="flex items-center gap-2">✓ Dedicated Front Stage Zone</li>
+                <li class="flex items-center gap-2">✓ Guaranteed Lucky Draw Voucher</li>
+              </ul>
+            </div>
+            <a href="#booking" class="magnetic-btn mt-8 w-full py-4 rounded-full bg-gradient-to-r from-gold via-amber-400 to-neonPink text-midnight font-extrabold text-base shadow-lg shadow-gold/30 hover:scale-105 transition-transform text-center block">Couple Pass Enquiry 🔥</a>
+          </div>
+
+          <!-- Tier 3: Royal Platinum -->
+          <div class="tilt-box glass-card rounded-3xl p-8 flex flex-col justify-between border-neonPink/30 hover:border-neonPink transition-all duration-300">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-celebration/60">Group of 5 / VIP</span>
+              <h3 class="text-2xl font-bold text-white mt-1">Royal Platinum Table</h3>
+              <div class="my-6">
+                <span class="text-4xl font-black text-neonPink">₹9,999</span>
+                <span class="text-xs text-celebration/60"> / table (up to 5)</span>
+              </div>
+              <ul class="space-y-3 text-sm text-celebration/80">
+                <li class="flex items-center gap-2">✓ Reserved Elevated Table</li>
+                <li class="flex items-center gap-2">✓ Dedicated Butler Service</li>
+                <li class="flex items-center gap-2">✓ Unlimited Food & Refreshments</li>
+                <li class="flex items-center gap-2">✓ VIP Valet Parking & Fast Entry</li>
+              </ul>
+            </div>
+            <a href="#booking" class="magnetic-btn mt-8 w-full py-3.5 rounded-full border border-neonPink/50 text-neonPink font-bold hover:bg-neonPink hover:text-white transition-colors text-center block">Table Enquiry</a>
+          </div>
+
+        </div>
+
+        <!-- Direct Assistance Note -->
+        <div class="mt-16 text-center">
+          <p class="text-sm text-celebration/60">
+            Bulk booking aur event details ke liye organiser ki verified contact details yahan add karein.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING ENQUIRY ================= -->
+    <section id="booking" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#090614]">
+      <div class="max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <span class="text-gold font-bold tracking-widest uppercase text-xs">Pass Enquiry</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Apni Enquiry Bhejein</h2>
+          <p class="text-champagne/70 mt-3 text-sm">Yeh demo form hai. Isse koi payment ya confirmed booking nahi hoti.</p>
+        </div>
+        <form id="bookingForm" class="space-y-4">
+          <label class="block text-sm text-champagne/90">Aapka naam
+            <input name="name" required maxlength="60" autocomplete="name" class="mt-2 w-full rounded-xl bg-midnight border border-gold/30 px-4 py-3 text-white outline-none focus:border-gold" placeholder="Naam likhein">
+          </label>
+          <label class="block text-sm text-champagne/90">Pass ka type
+            <select name="pass" required class="mt-2 w-full rounded-xl bg-midnight border border-gold/30 px-4 py-3 text-white outline-none focus:border-gold">
+              <option value="">Pass select karein</option>
+              <option>Silver Blast</option>
+              <option>Gold Couple VIP</option>
+              <option>Royal Platinum Table</option>
+            </select>
+          </label>
+          <label class="block text-sm text-champagne/90">Kitne passes chahiye?
+            <input name="quantity" type="number" min="1" max="20" value="1" required class="mt-2 w-full rounded-xl bg-midnight border border-gold/30 px-4 py-3 text-white outline-none focus:border-gold">
+          </label>
+          <button type="submit" class="w-full rounded-full bg-gradient-to-r from-gold to-amber-500 px-6 py-4 font-extrabold text-midnight hover:brightness-110">Enquiry Summary Banayein</button>
+          <p id="bookingMessage" class="hidden rounded-xl border border-gold/30 bg-midnight p-4 text-sm text-champagne" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-gold/10 bg-[#040207] py-12 px-4 sm:px-6 lg:px-8 text-center text-sm text-celebration/60">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">✨</span>
+        <span class="font-extrabold text-gold tracking-wider">NAYA SAAL MAHOTSAV 2027</span>
+      </div>
+
+      <p class="text-xs sm:text-sm">
+        Aap sabhi ko naye saal ki dher saari shubhkamnayein! May 2027 bring joy, peace, and endless success.
+      </p>
+
+      <div class="flex items-center gap-4 text-xs">
+        <a href="#hero" class="hover:text-gold transition-colors">Top Pe Jao ↑</a>
+        <span>•</span>
+        <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
+        <span>•</span>
+        <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="music-control">
+    <button id="musicToggle" type="button" aria-pressed="false">♫ Music: Off</button>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+
+    // Original lightweight celebration tune. Browsers require a tap before audio starts.
+    (() => {
+      const button = document.getElementById('musicToggle');
+      if (!button) return;
+      let audioContext = null, timer = null, step = 0, playing = false;
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+      function playNote() {
+        if (!audioContext || !playing) return;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notes[step % notes.length];
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.28);
+        osc.connect(gain); gain.connect(audioContext.destination);
+        osc.start(); osc.stop(audioContext.currentTime + 0.3);
+        step++;
+      }
+      button.addEventListener('click', async () => {
+        if (!playing) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) { button.textContent = 'Audio supported nahi hai'; return; }
+          audioContext = audioContext || new AudioCtx();
+          if (audioContext.state === 'suspended') await audioContext.resume();
+          playing = true;
+          playNote();
+          timer = window.setInterval(playNote, 340);
+          button.textContent = '♫ Music: On';
+          button.setAttribute('aria-pressed', 'true');
+        } else {
+          playing = false;
+          window.clearInterval(timer);
+          if (audioContext && audioContext.state === 'running') audioContext.suspend();
+          button.textContent = '♫ Music: Off';
+          button.setAttribute('aria-pressed', 'false');
+        }
+      });
+    })();
+
+    // Reveal sections gently as they enter the viewport.
+    (() => {
+      const targets = document.querySelectorAll('main section > .max-w-7xl, main section > .max-w-6xl, main section > .max-w-5xl');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      targets.forEach(el => el.classList.add('reveal-on-scroll'));
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(el => observer.observe(el));
+    })();
+
+    // --- 1. Mobile Menu Toggle ---
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // --- 2. Live New Year Countdown Timer (Jan 1, 2027 or Target Midnight) ---
+    function updateCountdown() {
+      // Sets target to next upcoming Jan 1 00:00:00
+      const currentYear = new Date().getFullYear();
+      let targetYear = currentYear + 1;
+      const targetDate = new Date(`January 1, ${targetYear} 00:00:00`).getTime();
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      } else {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // --- Booking enquiry demo (no payment or server-side booking) ---
+    const bookingForm = document.getElementById('bookingForm');
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(bookingForm);
+        const message = document.getElementById('bookingMessage');
+        message.textContent = `Enquiry summary: ${data.get('name')} — ${data.get('pass')} — ${data.get('quantity')} pass(es). Yeh sirf demo summary hai; booking confirm nahi hui aur organiser ko message nahi bheja gaya.`;
+        message.classList.remove('hidden');
+      });
+    }
+
+    // --- 3. Magnetic Button Micro-Interactions (GSAP) ---
+    const magneticButtons = document.querySelectorAll('.magnetic-btn');
+    magneticButtons.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(btn, {
+          x: x * 0.3,
+          y: y * 0.3,
+          duration: 0.3,
+          ease: "power2.out"
+        });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, {
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: "elastic.out(1, 0.3)"
+        });
+      });
+    });
+
+    // --- 4. CSS 3D Perspective Tilt for Cards ---
+    const tiltBoxes = document.querySelectorAll('.tilt-box');
+    tiltBoxes.forEach(box => {
+      box.addEventListener('mousemove', (e) => {
+        const rect = box.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+
+        box.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      box.addEventListener('mouseleave', () => {
+        box.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      });
+    });
+
+    // --- 5. THREE.JS SCENE #1: HERO (Golden Torus Knot & Star Flare Galaxy) ---
+    let heroScene, heroCamera, heroRenderer, heroKnot, heroParticles;
+    let heroCanvas = document.getElementById('hero-three-canvas');
+    let heroActive = true;
+
+    function initHeroThree() {
+      if (!heroCanvas) return;
+      heroScene = new THREE.Scene();
+      
+      const width = heroCanvas.clientWidth || window.innerWidth;
+      const height = heroCanvas.clientHeight || window.innerHeight;
+
+      heroCamera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
+      heroCamera.position.z = 4.5;
+
+      heroRenderer = new THREE.WebGLRenderer({
+        canvas: heroCanvas,
+        alpha: true,
+        antialias: true
+      });
+      heroRenderer.setSize(width, height);
+      heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lights for metallic 3D sheen
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+      heroScene.add(ambientLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffd700, 2.5); // Golden
+      dirLight1.position.set(5, 5, 5);
+      heroScene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0xff1493, 2.0); // Pink
+      dirLight2.position.set(-5, -5, 2);
+      heroScene.add(dirLight2);
+
+      // Hero 3D Object: Torus Knot (Metallic Celebration Loop)
+      const knotGeometry = new THREE.TorusKnotGeometry(1.2, 0.28, 120, 24);
+      const knotMaterial = new THREE.MeshStandardMaterial({
+        color: 0xfacc15,
+        roughness: 0.2,
+        metalness: 0.85,
+        wireframe: true,
+        emissive: 0x553300,
+        emissiveIntensity: 0.3
+      });
+      heroKnot = new THREE.Mesh(knotGeometry, knotMaterial);
+      heroScene.add(heroKnot);
+
+      // Sparkle Particle Field
+      const particleCount = 200;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      for(let i = 0; i < particleCount * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 12;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xffd700,
+        size: 0.05,
+        transparent: true,
+        opacity: 0.8
+      });
+      heroParticles = new THREE.Points(particleGeo, particleMat);
+      heroScene.add(heroParticles);
+
+      // Resize Listener
+      window.addEventListener('resize', onHeroResize);
+
+      // Mouse tracking for reactive 3D tilt
+      window.addEventListener('mousemove', (e) => {
+        const mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        const mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        if (heroKnot) {
+          heroKnot.rotation.x += mouseY * 0.005;
+          heroKnot.rotation.y += mouseX * 0.005;
+        }
+      });
+    }
+
+    function onHeroResize() {
+      if (!heroCanvas || !heroRenderer || !heroCamera) return;
+      const width = heroCanvas.clientWidth || window.innerWidth;
+      const height = heroCanvas.clientHeight || window.innerHeight;
+      heroCamera.aspect = width / height;
+      heroCamera.updateProjectionMatrix();
+      heroRenderer.setSize(width, height);
+    }
+
+    function animateHero() {
+      if (!heroActive) return;
+      requestAnimationFrame(animateHero);
+
+      if (heroKnot) {
+        heroKnot.rotation.x += 0.004;
+        heroKnot.rotation.y += 0.007;
+      }
+      if (heroParticles) {
+        heroParticles.rotation.y -= 0.001;
+      }
+      heroRenderer.render(heroScene, heroCamera);
+    }
+
+    // --- 6. THREE.JS SCENE #2: CTA (Confetti Prism Galaxy & Icosahedron) ---
+    let ctaScene, ctaCamera, ctaRenderer, ctaIco, ctaSparks;
+    let ctaCanvas = document.getElementById('cta-three-canvas');
+    let ctaActive = true;
+
+    function initCtaThree() {
+      if (!ctaCanvas) return;
+      ctaScene = new THREE.Scene();
+
+      const width = ctaCanvas.clientWidth || window.innerWidth;
+      const height = ctaCanvas.clientHeight || window.innerHeight;
+
+      ctaCamera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
+      ctaCamera.position.z = 4.5;
+
+      ctaRenderer = new THREE.WebGLRenderer({
+        canvas: ctaCanvas,
+        alpha: true,
+        antialias: true
+      });
+      ctaRenderer.setSize(width, height);
+      ctaRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lights
+      const ambLight = new THREE.AmbientLight(0xffffff, 0.6);
+      ctaScene.add(ambLight);
+
+      const pLight = new THREE.PointLight(0xff1493, 3, 10);
+      pLight.position.set(0, 2, 3);
+      ctaScene.add(pLight);
+
+      // Rotating Wireframe Icosahedron Core
+      const icoGeo = new THREE.IcosahedronGeometry(1.5, 1);
+      const icoMat = new THREE.MeshStandardMaterial({
+        color: 0xff007f,
+        wireframe: true,
+        emissive: 0xff007f,
+        emissiveIntensity: 0.4
+      });
+      ctaIco = new THREE.Mesh(icoGeo, icoMat);
+      ctaScene.add(ctaIco);
+
+      // Sparkling Confetti Prisms
+      const sparkCount = 150;
+      const sparkGeo = new THREE.BufferGeometry();
+      const sparkPositions = new Float32Array(sparkCount * 3);
+      for(let i = 0; i < sparkCount * 3; i++) {
+        sparkPositions[i] = (Math.random() - 0.5) * 10;
+      }
+      sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
+      const sparkMat = new THREE.PointsMaterial({
+        color: 0xfacc15,
+        size: 0.07,
+        transparent: true,
+        opacity: 0.75
+      });
+      ctaSparks = new THREE.Points(sparkGeo, sparkMat);
+      ctaScene.add(ctaSparks);
+
+      window.addEventListener('resize', onCtaResize);
+    }
+
+    function onCtaResize() {
+      if (!ctaCanvas || !ctaRenderer || !ctaCamera) return;
+      const width = ctaCanvas.clientWidth || window.innerWidth;
+      const height = ctaCanvas.clientHeight || window.innerHeight;
+      ctaCamera.aspect = width / height;
+      ctaCamera.updateProjectionMatrix();
+      ctaRenderer.setSize(width, height);
+    }
+
+    function animateCta() {
+      if (!ctaActive) return;
+      requestAnimationFrame(animateCta);
+
+      if (ctaIco) {
+        ctaIco.rotation.x += 0.005;
+        ctaIco.rotation.y += 0.005;
+      }
+      if (ctaSparks) {
+        ctaSparks.rotation.y += 0.002;
+      }
+      ctaRenderer.render(ctaScene, ctaCamera);
+    }
+
+    // --- 7. IntersectionObserver to pause rendering when offscreen ---
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        heroActive = entry.isIntersecting;
+        if (heroActive) animateHero();
+      });
+    }, { threshold: 0.1 });
+    if (heroCanvas) heroObserver.observe(heroCanvas);
+
+    const ctaObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        ctaActive = entry.isIntersecting;
+        if (ctaActive) animateCta();
+      });
+    }, { threshold: 0.1 });
+    if (ctaCanvas) ctaObserver.observe(ctaCanvas);
+
+    // Initialize WebGL scenes
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroThree();
+      animateHero();
+
+      initCtaThree();
+      animateCta();
+
+      // GSAP ScrollTrigger safely (without hiding text initially)
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Gentle entrance parallax for sections
+        gsap.from(".tilt-box", {
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 85%",
+            once: true
+          },
+          y: 30,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: "power2.out",
+          immediateRender: false
+        });
+      }
+    });
+  </script>
+
+<script data-forge-safety>
+
+(function () {
+  var seen = new WeakMap();
+  function hasContent(el) {
+    return (el.textContent || '').trim().length > 0 || !!el.querySelector('img,svg,canvas,video');
+  }
+  function check() {
+    if (document.hidden || !document.body) return;
+    var vh = window.innerHeight || 800, now = Date.now();
+    var els = document.body.querySelectorAll('*');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -40 || r.top > vh + 40 || r.width < 12 || r.height < 12) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.pointerEvents === 'none' || cs.position === 'fixed') continue;
+      if (el.getAttribute('aria-hidden') === 'true' || el.tagName === 'CANVAS') continue;
+      if (parseFloat(cs.opacity) < 0.05 || cs.visibility === 'hidden') {
+        if (!hasContent(el)) continue;
+        var t = seen.get(el);
+        if (!t) { seen.set(el, now); continue; }
+        if (now - t > 1400) {
+          el.style.setProperty('transition', 'opacity .6s ease', 'important');
+          el.style.setProperty('opacity', '1', 'important');
+          el.style.setProperty('visibility', 'visible', 'important');
+        }
+      } else if (seen.has(el)) {
+        seen.delete(el);
+      }
+    }
+  }
+  setInterval(check, 900);
+})();
+
+</script>
+</body>
+</html>
